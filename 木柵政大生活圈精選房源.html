@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木柵・政大生活圈｜十年內新屋精選</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #1a1410;
+  --deep:   #0d1a2e;
+  --navy:   #152540;
+  --gold:   #b8832a;
+  --gold2:  #d4a855;
+  --gold3:  #f0cc84;
+  --sand:   #f2ead8;
+  --sand2:  #e8dcc4;
+  --warm:   #faf7f2;
+  --white:  #ffffff;
+  --gray:   #7a6e62;
+  --lgray:  #c8bfb0;
+  --green:  #2a5c3f;
+  --rust:   #8c3a1e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--warm);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── HERO ─────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  background: var(--deep);
+  position: relative;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* animated gradient orbs */
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: .18; pointer-events: none;
+}
+.hero-orb-1 { width: 600px; height: 600px; background: #b8832a; top: -150px; right: -100px; animation: drift1 18s ease-in-out infinite alternate; }
+.hero-orb-2 { width: 400px; height: 400px; background: #2a4a7c; bottom: 50px; left: -80px; animation: drift2 22s ease-in-out infinite alternate; }
+.hero-orb-3 { width: 300px; height: 300px; background: #d4a855; top: 40%; left: 30%; animation: drift1 15s ease-in-out infinite alternate-reverse; }
+
+@keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(40px, 30px) scale(1.1); } }
+@keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-30px, 40px) scale(1.08); } }
+
+/* grid overlay */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(200,175,130,.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(200,175,130,.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-top {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px 48px 0;
+}
+.hero-logo {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 13px; letter-spacing: 3px;
+  color: var(--gold3); opacity: .8;
+}
+.hero-contact {
+  font-size: 12px; color: rgba(255,255,255,.4);
+  letter-spacing: 1px;
+}
+.hero-contact span { color: var(--gold2); }
+
+.hero-body {
+  position: relative; z-index: 2;
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 48px 40px;
+  max-width: 860px;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px;
+}
+.hero-line { width: 48px; height: 1px; background: var(--gold); }
+.hero-eyebrow-text {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold2); font-weight: 500;
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 600; color: var(--white);
+  line-height: 1.05; margin-bottom: 10px;
+}
+.hero-h1 em {
+  font-style: italic; color: var(--gold2);
+  display: block;
+}
+
+.hero-h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(18px, 2.5vw, 26px);
+  color: rgba(255,255,255,.65);
+  font-weight: 400; margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 40px;
+}
+.hero-badge {
+  border: 1px solid rgba(200,175,100,.35);
+  color: var(--gold3);
+  font-size: 11px; letter-spacing: 2px;
+  padding: 6px 16px; border-radius: 2px;
+}
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--gold);
+  color: var(--deep);
+  font-size: 13px; font-weight: 700; letter-spacing: 2px;
+  padding: 14px 32px;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.hero-cta:hover { background: var(--gold2); transform: translateY(-2px); }
+.hero-cta svg { transition: transform .2s; }
+.hero-cta:hover svg { transform: translateX(4px); }
+
+.hero-bottom {
+  position: relative; z-index: 2;
+  padding: 24px 48px;
+  display: flex; gap: 40px; flex-wrap: wrap;
+  border-top: 1px solid rgba(200,175,100,.12);
+}
+.hero-stat {}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 600; color: var(--gold2);
+  line-height: 1;
+}
+.hero-stat-lbl { font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.4); margin-top: 4px; }
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 24px; right: 48px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,.25); font-size: 9px; letter-spacing: 3px;
+}
+.scroll-dot {
+  width: 1px; height: 50px;
+  background: linear-gradient(180deg, rgba(184,131,42,.8), transparent);
+  animation: scrollpulse 2s ease-in-out infinite;
+}
+@keyframes scrollpulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+
+/* ─── AREA INTRO ───────────────────────────────────────────────── */
+.area-section {
+  background: var(--sand);
+  padding: 80px 48px;
+  position: relative; overflow: hidden;
+}
+.area-section::before {
+  content: '木柵・政大';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 200px; font-weight: 700;
+  color: rgba(184,131,42,.06);
+  position: absolute; top: -20px; right: -20px;
+  white-space: nowrap; pointer-events: none;
+  line-height: 1;
+}
+.area-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-header { margin-bottom: 48px; }
+.section-eyebrow {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+}
+.eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+.eyebrow-text { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+.section-h2 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 700; color: var(--deep);
+  line-height: 1.4;
+}
+.section-h2 span { color: var(--gold); }
+
+.area-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--sand2);
+}
+.area-card {
+  padding: 36px 32px;
+  border-right: 1px solid var(--sand2);
+  border-bottom: 1px solid var(--sand2);
+  position: relative;
+}
+.area-card:nth-child(2n) { border-right: none; }
+.area-card:nth-last-child(-n+2) { border-bottom: none; }
+.area-icon { font-size: 28px; margin-bottom: 14px; }
+.area-card h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 16px; font-weight: 700; color: var(--deep); margin-bottom: 10px;
+}
+.area-card p { font-size: 13px; color: var(--gray); line-height: 1.8; }
+.area-highlight {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  padding: 3px 10px; margin-bottom: 12px;
+}
+
+/* ─── PROPERTIES ───────────────────────────────────────────────── */
+.props-section {
+  background: var(--warm);
+  padding: 80px 48px;
+}
+.props-inner { max-width: 1100px; margin: 0 auto; }
+
+/* ─── Property Card ── */
+.prop-block {
+  margin-bottom: 80px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.prop-block.visible { opacity: 1; transform: none; }
+
+.prop-block:nth-child(even) .prop-layout { flex-direction: row-reverse; }
+
+.prop-layout {
+  display: flex; gap: 0;
+  border: 1px solid var(--sand2);
+  overflow: hidden;
+}
+
+/* Visual panel */
+.prop-visual {
+  width: 340px; flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.prop-visual-bg {
+  position: absolute; inset: 0;
+}
+.prop-visual-bg.v1 { background: linear-gradient(135deg, #0d1a2e 0%, #1a3a5c 40%, #2a5c4a 100%); }
+.prop-visual-bg.v2 { background: linear-gradient(135deg, #1a2810 0%, #2a4a1e 50%, #1e3a10 100%); }
+.prop-visual-bg.v3 { background: linear-gradient(135deg, #2a1a0a 0%, #5c3a1a 50%, #8c5a2a 100%); }
+
+.prop-num-large {
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 180px; font-weight: 700;
+  color: rgba(255,255,255,.06);
+  bottom: -30px; right: -10px;
+  line-height: 1;
+  pointer-events: none;
+}
+.prop-visual-content {
+  position: relative; z-index: 1;
+  padding: 40px 36px;
+  height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+}
+.prop-case-tag {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.7);
+  font-size: 9px; letter-spacing: 3px;
+  padding: 4px 12px;
+  margin-bottom: 20px;
+}
+.prop-community {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 28px; font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: 6px;
+}
+.prop-type { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: 2px; }
+
+.prop-price-display {
+  margin-top: auto; padding-top: 30px;
+}
+.prop-price-label { font-size: 9px; letter-spacing: 3px; color: var(--gold3); margin-bottom: 4px; }
+.prop-price-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 600; color: var(--gold2);
+  line-height: 1;
+}
+.prop-price-unit { font-size: 14px; color: var(--gold3); margin-left: 4px; }
+
+/* Content panel */
+.prop-content {
+  flex: 1;
+  padding: 40px 44px;
+  background: var(--white);
+  display: flex; flex-direction: column;
+}
+.prop-header { margin-bottom: 28px; }
+.prop-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 22px; font-weight: 700; color: var(--deep);
+  margin-bottom: 8px; line-height: 1.4;
+}
+.prop-subtitle { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+
+.prop-specs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--sand2);
+  margin-bottom: 24px;
+}
+.spec-item {
+  padding: 14px 18px;
+  border-right: 1px solid var(--sand2);
+  border-bottom: 1px solid var(--sand2);
+}
+.spec-item:nth-child(2n) { border-right: none; }
+.spec-item:nth-last-child(-n+2) { border-bottom: none; }
+.spec-label { font-size: 9px; letter-spacing: 2px; color: var(--lgray); text-transform: uppercase; margin-bottom: 5px; font-weight: 600; }
+.spec-value { font-size: 13px; font-weight: 600; color: var(--deep); }
+
+.prop-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; }
+.prop-tag {
+  font-size: 11px; font-weight: 600;
+  padding: 4px 12px; border-radius: 2px;
+  letter-spacing: .5px;
+}
+.prop-tag.dark { background: var(--deep); color: var(--white); }
+.prop-tag.gold { background: var(--gold); color: var(--white); }
+.prop-tag.outline { border: 1px solid var(--sand2); color: var(--gray); }
+
+.prop-desc { font-size: 13px; color: var(--gray); line-height: 1.9; margin-bottom: 28px; flex: 1; }
+
+.prop-address-block {
+  background: var(--sand);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.prop-address-block svg { flex-shrink: 0; }
+.prop-address-text { font-size: 12px; color: var(--gray); }
+.prop-address-link {
+  font-size: 12px; font-weight: 600; color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.prop-address-link:hover { border-color: var(--gold); }
+
+.prop-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.prop-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  padding: 11px 22px; text-decoration: none;
+  transition: all .2s;
+}
+.prop-btn.primary { background: var(--deep); color: var(--white); }
+.prop-btn.primary:hover { background: var(--gold); }
+.prop-btn.map { background: var(--sand); color: var(--deep); border: 1px solid var(--sand2); }
+.prop-btn.map:hover { background: var(--sand2); }
+
+/* presale badge */
+.presale-ribbon {
+  position: absolute; top: 20px; right: -32px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  padding: 5px 40px;
+  transform: rotate(45deg);
+  transform-origin: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ─── COMPARISON TABLE ─────────────────────────────────────────── */
+.compare-section {
+  background: var(--deep);
+  padding: 80px 48px;
+  position: relative; overflow: hidden;
+}
+.compare-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(184,131,42,.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(184,131,42,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.compare-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+.compare-section .section-h2 { color: var(--white); }
+.compare-section .section-h2 span { color: var(--gold2); }
+
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  margin-top: 40px;
+}
+.compare-table th {
+  padding: 16px 20px;
+  font-size: 11px; letter-spacing: 2px; text-align: left;
+  color: var(--gold3); font-weight: 600;
+  border-bottom: 1px solid rgba(200,175,100,.2);
+  background: rgba(200,175,100,.06);
+}
+.compare-table td {
+  padding: 18px 20px;
+  font-size: 13px; color: rgba(255,255,255,.75);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  vertical-align: middle;
+}
+.compare-table tr:hover td { background: rgba(200,175,100,.04); }
+.compare-table tr:last-child td { border-bottom: none; }
+.td-comm {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px; font-weight: 700; color: var(--white);
+}
+.td-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600; color: var(--gold2);
+}
+.td-tag {
+  display: inline-block;
+  background: rgba(200,175,100,.15); color: var(--gold3);
+  font-size: 10px; letter-spacing: 1px;
+  padding: 2px 9px; border-radius: 1px; margin: 2px;
+}
+.td-tag.p { background: rgba(140,58,30,.4); color: #f09070; }
+.td-link {
+  color: var(--gold2); font-weight: 600; font-size: 12px;
+  text-decoration: none; letter-spacing: 1px;
+  border-bottom: 1px solid rgba(200,175,100,.3);
+  transition: border-color .2s, color .2s;
+}
+.td-link:hover { color: var(--gold3); border-color: var(--gold3); }
+
+/* ─── AGENT ────────────────────────────────────────────────────── */
+.agent-section {
+  background: var(--sand);
+  padding: 72px 48px;
+}
+.agent-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; gap: 60px; align-items: center;
+}
+.agent-left { flex: 1; }
+.agent-right {
+  width: 320px; flex-shrink: 0;
+  background: var(--deep);
+  padding: 36px 32px;
+}
+
+.agent-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600; color: var(--deep);
+  line-height: 1.3; margin-bottom: 20px;
+}
+.agent-intro em { font-style: italic; color: var(--gold); }
+.agent-body { font-size: 13.5px; color: var(--gray); line-height: 1.9; margin-bottom: 24px; }
+.agent-awards { display: flex; gap: 12px; flex-wrap: wrap; }
+.agent-award {
+  border: 1px solid var(--sand2);
+  padding: 8px 16px;
+  font-size: 11px; color: var(--gray); letter-spacing: 1px;
+}
+.agent-award strong { color: var(--gold); display: block; font-size: 13px; margin-bottom: 2px; }
+
+.agent-card-label {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold3); margin-bottom: 20px;
+}
+.agent-card-name {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 22px; font-weight: 700; color: var(--white);
+  margin-bottom: 4px;
+}
+.agent-card-title { font-size: 11px; color: rgba(255,255,255,.45); margin-bottom: 24px; }
+.agent-divider { width: 100%; height: 1px; background: rgba(200,175,100,.2); margin-bottom: 20px; }
+.agent-info-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+.agent-info-icon { color: var(--gold2); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.agent-info-text { font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.6; }
+.agent-info-text strong { color: var(--white); display: block; font-size: 14px; }
+
+.agent-cta-btn {
+  display: block; width: 100%;
+  background: var(--gold);
+  color: var(--deep);
+  text-align: center;
+  font-size: 13px; font-weight: 700; letter-spacing: 2px;
+  padding: 13px; text-decoration: none;
+  margin-top: 20px;
+  transition: background .2s;
+}
+.agent-cta-btn:hover { background: var(--gold2); }
+
+/* ─── FOOTER ───────────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 32px 48px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px; letter-spacing: 3px; color: var(--gold2);
+  margin-bottom: 12px;
+}
+.footer-info { font-size: 11px; color: rgba(255,255,255,.3); line-height: 2; }
+.footer-disc { font-size: 10px; color: rgba(255,255,255,.18); margin-top: 12px; max-width: 700px; margin-inline: auto; }
+
+/* ─── Scroll reveal ────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .hero-top, .hero-body, .hero-bottom { padding-left: 24px; padding-right: 24px; }
+  .area-section, .props-section, .compare-section, .agent-section { padding: 56px 24px; }
+  .prop-layout, .prop-block:nth-child(even) .prop-layout { flex-direction: column; }
+  .prop-visual { width: 100%; min-height: 220px; }
+  .prop-visual-content { padding: 28px 24px; }
+  .prop-community { font-size: 22px; }
+  .prop-content { padding: 28px 24px; }
+  .area-grid { grid-template-columns: 1fr; }
+  .area-card:nth-child(2n) { border-right: 1px solid var(--sand2); }
+  .area-card:nth-last-child(-n+2) { border-bottom: 1px solid var(--sand2); }
+  .area-card:last-child { border-bottom: none; }
+  .agent-inner { flex-direction: column; }
+  .agent-right { width: 100%; }
+  .compare-table { font-size: 12px; }
+  .compare-table th, .compare-table td { padding: 12px 12px; }
+  .hero-bottom { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-top">
+    <div class="hero-logo">中信房屋・文山木新加盟店</div>
+    <div class="hero-contact">邦寧 <span>0908-694-988</span></div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">
+      <div class="hero-line"></div>
+      <div class="hero-eyebrow-text">Muzha · Zhengda Living Circle</div>
+    </div>
+    <h1 class="hero-h1">
+      木柵・政大<br>
+      <em>生活圈</em>
+    </h1>
+    <div class="hero-h2">
+      十年內新屋・三案精選<br>
+      景觀、河景、預售——每一案都是不可錯失的入場時機
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge">十年內新屋</span>
+      <span class="hero-badge">景觀高樓</span>
+      <span class="hero-badge">河景全新</span>
+      <span class="hero-badge">預售搶先</span>
+    </div>
+    <a href="#properties" class="hero-cta">
+      立即瀏覽三案精選
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-lbl">精選案件</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2,698<small style="font-size:18px">萬</small></div>
+      <div class="hero-stat-lbl">最低入手價</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">≤10<small style="font-size:18px">年</small></div>
+      <div class="hero-stat-lbl">屋齡限制</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">政大</div>
+      <div class="hero-stat-lbl">生活圈核心</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ═══ AREA INTRO ═══ -->
+<section class="area-section">
+  <div class="area-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Why This Area</div></div>
+      <h2 class="section-h2">為什麼選擇<span>木柵・政大生活圈</span>？</h2>
+    </div>
+    <div class="area-grid">
+      <div class="area-card reveal reveal-d1">
+        <div class="area-icon">🎓</div>
+        <div class="area-highlight">教育資源</div>
+        <h3>政治大學・文化大學環繞</h3>
+        <p>鄰近政大、文大，濃厚學術氛圍，優質教育資源近在咫尺，是教職員工與學區家庭的首選居住地。</p>
+      </div>
+      <div class="area-card reveal reveal-d2">
+        <div class="area-icon">🏞️</div>
+        <div class="area-highlight">自然環境</div>
+        <h3>貓空山景・景美溪畔</h3>
+        <p>擁有台北少見的山林景觀，貓空纜車、指南路沿線青山碧水，居住品質遠超市中心平均水準。</p>
+      </div>
+      <div class="area-card reveal reveal-d1">
+        <div class="area-icon">🚇</div>
+        <div class="area-highlight">交通便捷</div>
+        <h3>捷運文湖線串聯全台北</h3>
+        <p>木柵站、動物園站、萬芳醫院站等多站選擇，進入信義區、中正區均在 30 分鐘內，通勤無壓力。</p>
+      </div>
+      <div class="area-card reveal reveal-d2">
+        <div class="area-icon">📈</div>
+        <div class="area-highlight">增值潛力</div>
+        <h3>供給稀少・新案難求</h3>
+        <p>木柵地區土地稀缺，新建案數量極少，十年內新屋更是難得。相較信義、松山，此區仍有顯著補漲空間。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROPERTIES ═══ -->
+<section class="props-section" id="properties">
+  <div class="props-inner">
+    <div class="section-header reveal" style="margin-bottom:52px;">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Selected Properties</div></div>
+      <h2 class="section-h2">三案<span>精選詳介</span></h2>
+    </div>
+
+    <!-- ── Property 1: 綠意久康 ── -->
+    <div class="prop-block reveal">
+      <div class="prop-layout">
+        <div class="prop-visual" style="position:relative; overflow:hidden;">
+          <div class="prop-visual-bg v3"></div>
+          <div class="prop-num-large">01</div>
+          <div class="presale-ribbon">預售屋</div>
+          <div class="prop-visual-content">
+            <div>
+              <div class="prop-case-tag">CASE 01 · 預售搶先</div>
+              <a class="prop-community" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDEyNTQyNzU5MA==" target="_blank" style="text-decoration:none;cursor:pointer;border-bottom:2px solid rgba(212,168,85,.45);padding-bottom:2px;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(212,168,85,1)'" onmouseout="this.style.borderColor='rgba(212,168,85,.45)'">綠意久康</a>
+              <div class="prop-type">木柵市中心・全新預售</div>
+            </div>
+            <div class="prop-price-display">
+              <div class="prop-price-label">ASKING PRICE</div>
+              <div class="prop-price-num">2,800<span class="prop-price-unit">萬</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-content">
+          <div class="prop-header">
+            <h3 class="prop-title">木柵黃金地段・精品預售 56 戶</h3>
+            <p class="prop-subtitle">坐落木柵市中心，生活機能最成熟地帶，2026 年下半年完工，搶先部署。</p>
+          </div>
+          <div class="prop-specs">
+            <div class="spec-item">
+              <div class="spec-label">社區</div>
+              <div class="spec-value">綠意久康</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">樓層</div>
+              <div class="spec-value">共 14 樓</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">總戶數</div>
+              <div class="spec-value">56 戶精品社區</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">預計完工</div>
+              <div class="spec-value">2026 年下半年</div>
+            </div>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag gold">預售屋</span>
+            <span class="prop-tag dark">木柵核心</span>
+            <span class="prop-tag dark">精品社區</span>
+            <span class="prop-tag outline">14 層電梯</span>
+            <span class="prop-tag outline">56 戶</span>
+          </div>
+          <p class="prop-desc">
+            綠意久康坐落木柵路三段與久康街交叉地帶，為木柵生活機能最成熟的核心地段。
+            精品規劃僅 56 戶，低密度居住品質遠優於一般大型社區，每戶更顯矜貴。
+            全棟共 14 層樓，高樓層可展望文山山脈與城市天際線。
+            預售價格尚未反映完工後的溢價，是長線布局木柵地區的最佳時機。
+            預計 2026 年下半年完工，入住全新純品質住宅。
+          </p>
+          <div class="prop-address-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8832a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="prop-address-text">台北市文山區久康街・木柵路三段169巷</div>
+              <a class="prop-address-link" href="https://www.google.com/maps/search/台北市文山區木柵路三段169巷" target="_blank">Google Maps 查看位置 →</a>
+            </div>
+          </div>
+          <div class="prop-btns">
+            <a class="prop-btn primary" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDEyNTQyNzU5MA==" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              查看物件詳情
+            </a>
+            <a class="prop-btn map" href="https://www.google.com/maps/search/台北市文山區木柵路三段169巷" target="_blank">
+              📍 地圖定位
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- ── Property 2: 明臣勸 ── -->
+    <div class="prop-block reveal reveal-d1">
+      <div class="prop-layout">
+        <div class="prop-visual">
+          <div class="prop-visual-bg v2"></div>
+          <div class="prop-num-large">02</div>
+          <div class="prop-visual-content">
+            <div>
+              <div class="prop-case-tag">CASE 02 · 全新河景</div>
+              <a class="prop-community" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDE2Mjc0MzE3Ng==" target="_blank" style="text-decoration:none;cursor:pointer;border-bottom:2px solid rgba(212,168,85,.45);padding-bottom:2px;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(212,168,85,1)'" onmouseout="this.style.borderColor='rgba(212,168,85,.45)'">明臣勸</a>
+              <div class="prop-type">全新河景兩房含車位</div>
+            </div>
+            <div class="prop-price-display">
+              <div class="prop-price-label">ASKING PRICE</div>
+              <div class="prop-price-num">2,698<span class="prop-price-unit">萬</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-content">
+          <div class="prop-header">
+            <h3 class="prop-title">指南路河景第一排・全新含車位</h3>
+            <p class="prop-subtitle">景美溪畔，坐擁開闊河景，全新裝潢即刻入住，附停車位難得釋出。</p>
+          </div>
+          <div class="prop-specs">
+            <div class="spec-item">
+              <div class="spec-label">社區</div>
+              <div class="spec-value">明臣勸</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">樓層</div>
+              <div class="spec-value">中樓層 / 共 12 樓</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">格局</div>
+              <div class="spec-value">兩房含車位</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">屋況</div>
+              <div class="spec-value">全新裝潢</div>
+            </div>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag dark">河景視野</span>
+            <span class="prop-tag dark">含車位</span>
+            <span class="prop-tag gold">全新裝潢</span>
+            <span class="prop-tag outline">電梯大樓</span>
+            <span class="prop-tag outline">兩房格局</span>
+          </div>
+          <p class="prop-desc">
+            明臣勸社區位於指南路一段，緊鄰景美溪，中樓層擁有無遮蔽河景視野。
+            全新裝潢品質細膩，空間利用率高，一進門即感受到精心設計的生活質感。
+            難得附含車位，在木柵地區更顯稀缺。社區管理完善，環境清幽，
+            是首購族與換屋族兼具的絕佳選擇，總價親民且具備高抗跌性。
+          </p>
+          <div class="prop-address-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8832a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="prop-address-text">台北市文山區指南路一段61號5樓</div>
+              <a class="prop-address-link" href="https://www.google.com/maps/search/台北市文山區指南路一段61號" target="_blank">Google Maps 查看位置 →</a>
+            </div>
+          </div>
+          <div class="prop-btns">
+            <a class="prop-btn primary" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDE2Mjc0MzE3Ng==" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              查看物件詳情
+            </a>
+            <a class="prop-btn map" href="https://www.google.com/maps/search/台北市文山區指南路一段61號" target="_blank">
+              📍 地圖定位
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Property 3: 岳泰峰岳 ── -->
+    <div class="prop-block reveal reveal-d1" style="margin-bottom:0;">
+      <div class="prop-layout">
+        <div class="prop-visual">
+          <div class="prop-visual-bg v1"></div>
+          <div class="prop-num-large">03</div>
+          <div class="prop-visual-content">
+            <div>
+              <div class="prop-case-tag">CASE 03 · 景觀高樓</div>
+              <a class="prop-community" href="https://www.facebook.com/share/p/17Z973TxCR/?mibextid=wwXIf" target="_blank" style="text-decoration:none;cursor:pointer;border-bottom:2px solid rgba(212,168,85,.45);padding-bottom:2px;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(212,168,85,1)'" onmouseout="this.style.borderColor='rgba(212,168,85,.45)'">岳泰峰岳</a>
+              <div class="prop-type">政大高樓景觀宅</div>
+            </div>
+            <div class="prop-price-display">
+              <div class="prop-price-label">ASKING PRICE</div>
+              <div class="prop-price-num">3,800<span class="prop-price-unit">萬</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-content">
+          <div class="prop-header">
+            <h3 class="prop-title">政大生活圈・高樓層景觀三房</h3>
+            <p class="prop-subtitle">鄰近政治大學，居高臨下坐擁文山區山林景觀，稀有高樓層釋出。</p>
+          </div>
+          <div class="prop-specs">
+            <div class="spec-item">
+              <div class="spec-label">社區</div>
+              <div class="spec-value">岳泰峰岳</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">樓層</div>
+              <div class="spec-value">高樓層 / 共 9 樓</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">格局</div>
+              <div class="spec-value">三房</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">屋況</div>
+              <div class="spec-value">十年內新屋</div>
+            </div>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag dark">高樓層景觀</span>
+            <span class="prop-tag dark">三房格局</span>
+            <span class="prop-tag dark">鄰近政大</span>
+            <span class="prop-tag outline">電梯大樓</span>
+            <span class="prop-tag outline">十年內</span>
+          </div>
+          <p class="prop-desc">
+            岳泰峰岳坐落文山區新光路一段靜謐巷弄，為政大生活圈少見之高樓層景觀案。
+            高樓視野遠眺文山山脈，日落金光令人心曠神怡。三房格局方正寬適，
+            電梯大樓管理完善，自住投資皆宜。鄰近政大、師大分部，
+            教育資源豐沛，是追求生活品質家庭的理想選擇。
+          </p>
+          <div class="prop-address-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8832a" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <div class="prop-address-text">台北市文山區新光路一段32巷35號8樓</div>
+              <a class="prop-address-link" href="https://www.google.com/maps/search/台北市文山區新光路一段32巷35號" target="_blank">Google Maps 查看位置 →</a>
+            </div>
+          </div>
+          <div class="prop-btns">
+            <a class="prop-btn primary" href="https://www.facebook.com/share/p/17Z973TxCR/?mibextid=wwXIf" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              查看物件詳情
+            </a>
+            <a class="prop-btn map" href="https://www.google.com/maps/search/台北市文山區新光路一段32巷35號" target="_blank">
+              📍 地圖定位
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- ═══ COMPARISON ═══ -->
+<section class="compare-section">
+  <div class="compare-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" style="margin-bottom:12px;">
+        <div class="eyebrow-line" style="background:var(--gold2)"></div>
+        <div class="eyebrow-text" style="color:var(--gold2)">Side by Side</div>
+      </div>
+      <h2 class="section-h2">三案<span>快速比較</span></h2>
+    </div>
+    <table class="compare-table reveal reveal-d1">
+      <thead>
+        <tr>
+          <th>社區</th>
+          <th>類型</th>
+          <th>樓層</th>
+          <th>售價</th>
+          <th>特色</th>
+          <th>地址 / 連結</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="td-comm">綠意久康</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;">木柵市中心預售</div></td>
+          <td>預售・56戶</td>
+          <td>共 14F</td>
+          <td><div class="td-price">2,800<span style="font-size:13px;color:rgba(232,176,90,.6)">萬</span></div></td>
+          <td>
+            <span class="td-tag p">預售屋</span>
+            <span class="td-tag">木柵核心</span>
+            <span class="td-tag">精品低密</span>
+          </td>
+          <td>
+            <a class="td-link" href="https://www.google.com/maps/search/台北市文山區木柵路三段169巷" target="_blank">木柵路三段169巷</a><br>
+            <a class="td-link" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDEyNTQyNzU5MA==" target="_blank" style="font-size:11px;opacity:.7;">中信詳情 →</a>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="td-comm">明臣勸</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;">全新河景兩房含車</div></td>
+          <td>兩房 + 車位</td>
+          <td>中樓層 / 12F</td>
+          <td><div class="td-price">2,698<span style="font-size:13px;color:rgba(232,176,90,.6)">萬</span></div></td>
+          <td>
+            <span class="td-tag">河景第一排</span>
+            <span class="td-tag">全新裝潢</span>
+            <span class="td-tag">含車位</span>
+          </td>
+          <td>
+            <a class="td-link" href="https://www.google.com/maps/search/台北市文山區指南路一段61號" target="_blank">指南路一段61號5樓</a><br>
+            <a class="td-link" href="https://ab.cthousing.com.tw/EDM/ObjectDetail/NjI5NjMyMDI2MDUyNDE2Mjc0MzE3Ng==" target="_blank" style="font-size:11px;opacity:.7;">中信詳情 →</a>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="td-comm">岳泰峰岳</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;">政大高樓景觀宅</div></td>
+          <td>三房</td>
+          <td>高樓層 / 9F</td>
+          <td><div class="td-price">3,800<span style="font-size:13px;color:rgba(232,176,90,.6)">萬</span></div></td>
+          <td>
+            <span class="td-tag">景觀視野</span>
+            <span class="td-tag">鄰近政大</span>
+          </td>
+          <td>
+            <a class="td-link" href="https://www.google.com/maps/search/台北市文山區新光路一段32巷35號" target="_blank">新光路一段32巷35號</a><br>
+            <a class="td-link" href="https://www.facebook.com/share/p/17Z973TxCR/?mibextid=wwXIf" target="_blank" style="font-size:11px;opacity:.7;">Facebook 詳情 →</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ AGENT ═══ -->
+<section class="agent-section">
+  <div class="agent-inner">
+    <div class="agent-left reveal">
+      <div class="agent-intro">
+        您的木柵生活圈<br><em>專屬顧問</em>
+      </div>
+      <p class="agent-body">
+        深耕文山區多年，對木柵、政大生活圈的每一條街道、每一個社區了如指掌。
+        從看屋、議價、過戶到交屋，全程親力親為陪伴您完成這一生最重要的決定。
+        112 年風雲人物、113 年傑出經紀人員的肯定，是每一位客戶對我最大的褒獎。
+      </p>
+      <div class="agent-awards">
+        <div class="agent-award">
+          <strong>🏆 112 年</strong>中信房屋風雲人物
+        </div>
+        <div class="agent-award">
+          <strong>🥇 113 年</strong>傑出經紀人員
+        </div>
+      </div>
+    </div>
+    <div class="agent-right reveal reveal-d2">
+      <div class="agent-card-label">AGENT CONTACT</div>
+      <div class="agent-card-name">中信邦寧 小姐</div>
+      <div class="agent-card-title">您的不動產專業顧問</div>
+      <div class="agent-divider"></div>
+      <div class="agent-info-row">
+        <div class="agent-info-icon">📞</div>
+        <div class="agent-info-text">
+          <strong>0908-694-988</strong>
+          電話 / LINE 同號
+        </div>
+      </div>
+      <div class="agent-info-row">
+        <div class="agent-info-icon">📍</div>
+        <div class="agent-info-text">
+          中信房屋 文山木新加盟店<br>
+          木新路三段 239 號
+        </div>
+      </div>
+      <div class="agent-info-row">
+        <div class="agent-info-icon">🪪</div>
+        <div class="agent-info-text">
+          營業員證號<br>
+          （111）登字第 422760 號
+        </div>
+      </div>
+      <a class="agent-cta-btn" href="tel:0908694988">立即致電洽詢</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo">中信房屋・文山木新加盟店</div>
+  <div class="footer-info">
+    富華不動產開發有限公司｜木新路三段239號<br>
+    經紀人：黃新發（99）北縣字第 002010 號｜營業員：（111）登字第 422760 號
+  </div>
+  <div class="footer-disc">
+    ＊本廣告內容資料以地政機關登記為準，若廣告內容有打錯或漏填純屬人為疏忽（手誤），並非故意行騙或詐騙。刊登日起七日內有效，到期日及物件售出廣告即自動作廢。
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .prop-block').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
